@@ -1,22 +1,22 @@
 'use client';
 
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
-import { trackBookingComplete } from '@/utils/analytics';
+import { reportBooking } from '@/utils/booking-receipt';
 
 export default function CheckoutSuccess() {
   const searchParams = useSearchParams();
-  const room = searchParams.get('room') ?? '-';
-  const sessionId = searchParams.get('session_id') ?? '-';
-
+  const [room, setRoom] = useState(searchParams.get('room') ?? '-');
+  const oldSession = searchParams.get('session_id');
   useEffect(() => {
-    if (!sessionId || sessionId === '-') return;
-    const storageKey = `ga4_booking_complete:${sessionId}`;
-    if (window.sessionStorage.getItem(storageKey)) return;
-    trackBookingComplete(sessionId, room);
-    window.sessionStorage.setItem(storageKey, '1');
-  }, [room, sessionId]);
+    const params = new URLSearchParams(window.location.hash.slice(1));
+    const roomSlug = params.get('room') ?? searchParams.get('room') ?? '-';
+    setRoom(roomSlug);
+    const controller = new AbortController();
+    void reportBooking(params.get('attempt') ?? '', oldSession, roomSlug, controller.signal).catch(() => {});
+    return () => controller.abort();
+  }, [oldSession, searchParams]);
 
   const roomLabel = useMemo(() => {
     if (room === 'pg1') return 'HOTEL PG -I-';
@@ -82,15 +82,6 @@ export default function CheckoutSuccess() {
               </div>
             </div>
           </div>
-
-          <details className="mt-6">
-            <summary className="cursor-pointer font-display text-[11px] tracking-[0.22em] uppercase text-gray-500 hover:text-textMain transition-colors">
-              決済情報（控え）
-            </summary>
-            <p className="font-serif text-xs text-gray-500 mt-2 break-all">
-              session_id: {sessionId}
-            </p>
-          </details>
 
           <div className="mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4">
             <a

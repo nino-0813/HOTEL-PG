@@ -14,7 +14,10 @@ function trackEvent(name: string, params: Record<string, string | number> = {}):
   // Next.js の画面表示がGA4スクリプトの初期化より先に完了しても、
   // イベントを破棄せず、gtag.jsが読み込まれた時に処理できるようキューへ積む。
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push(['event', name, params]);
+  function queue(..._args: unknown[]) {
+    window.dataLayer!.push(arguments);
+  }
+  queue('event', name, params);
 }
 
 /** 外部予約サイトへ移動した時だけ送信する。 */
@@ -51,9 +54,11 @@ export function trackBeginCheckout(params: {
 }
 
 /** Stripe決済後の完了ページで送信する。transaction_idで再送を判別できる。 */
-export function trackBookingComplete(transactionId: string, roomSlug: string): void {
+export function trackBookingComplete(transactionId: string, roomSlug: string, value: number): void {
   trackEvent('booking_complete', {
     transaction_id: transactionId,
+    currency: 'JPY',
+    value,
     room_slug: roomSlug,
   });
 }

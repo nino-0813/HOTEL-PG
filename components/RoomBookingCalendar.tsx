@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ROOM_PRICING, clampGuests, type RoomKey as PricingRoomKey } from '@/lib/pricing';
 import { fetchPublicBookingWindows, advanceMonthsForRoom } from '@/lib/booking-window';
+import { rememberCheckout } from '@/utils/booking-receipt';
 import { trackBeginCheckout } from '@/utils/analytics';
 
 const JP_WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'] as const;
@@ -606,6 +607,8 @@ export function RoomBookingCalendar({
     try {
       const endpoint = `${saasBase.replace(/\/$/, '')}/api/public/create-checkout-session`;
       const origin = window.location.origin;
+      const attempt = crypto.randomUUID();
+      const receipt = new URLSearchParams({ attempt, room: pricingRoomKey });
 
       if (process.env.NODE_ENV === 'development') {
         // eslint-disable-next-line no-console -- 開発時のみ: checkout API 呼び出し先確認
@@ -625,7 +628,7 @@ export function RoomBookingCalendar({
           guestName: guestName.trim(),
           guestEmail: guestEmail.trim(),
           guestPhone: guestPhone.trim() || undefined,
-          successUrl: `${origin}/checkout/success`,
+          successUrl: `${origin}/checkout/success#${receipt}`,
           cancelUrl: `${origin}/checkout/cancel`,
         }),
       });
@@ -636,7 +639,7 @@ export function RoomBookingCalendar({
       }
 
       const data = (await res.json().catch(() => null)) as
-        | { checkoutUrl?: string; error?: string; message?: string }
+        | { checkoutUrl?: string; sessionId?: string; error?: string; message?: string }
         | null;
 
       if (res.status === 409) {
@@ -652,6 +655,7 @@ export function RoomBookingCalendar({
         return;
       }
 
+      if (data.sessionId) rememberCheckout(attempt, data.sessionId);
       window.location.href = data.checkoutUrl;
     } catch {
       setCheckoutError('決済ページを作成できませんでした。時間をおいて再度お試しください。');
