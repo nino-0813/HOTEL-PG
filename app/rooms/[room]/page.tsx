@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ROOMS, type RoomSlug } from '@/lib/room-data';
 import RakutenReserveButton from '@/components/RakutenReserveButton';
 import { RoomBookingCalendar } from '@/components/RoomBookingCalendar';
+import { fetchRoomBaseRate } from '@/lib/room-rates';
 
 function yen(n: number): string {
   return new Intl.NumberFormat('ja-JP', { style: 'currency', currency: 'JPY' }).format(n);
@@ -34,6 +35,7 @@ export default async function RoomDetailPage({
   const room = ROOMS[slug];
   if (!room) return notFound();
   const notes = Array.from(new Set([...(room.notes ?? []), LUGGAGE_DELIVERY_NOTICE]));
+  const rate = await fetchRoomBaseRate(room.checkoutRoom);
 
   return (
     <main className="min-h-screen bg-background">
@@ -239,13 +241,32 @@ export default async function RoomDetailPage({
                     <div className="font-display text-[11px] tracking-[0.2em] uppercase text-gray-500">
                       料金（目安）
                     </div>
-                    <div className="font-serif text-sm text-textMain mt-2">
-                      平日 {yen(room.priceSummary.weekday)} / 週末 {yen(room.priceSummary.weekend)}
-                    </div>
-                    <div className="font-serif text-xs text-gray-500 mt-2 leading-relaxed">
-                      週末適用: {room.priceSummary.weekendRule}
-                      {room.priceSummary.extraPerson ? ` / 追加: ${room.priceSummary.extraPerson}` : ''}
-                    </div>
+                    {rate ? (
+                      <>
+                        <div className="font-serif text-sm text-textMain mt-2">
+                          平日（日〜木） {yen(rate.weekday)} /{' '}
+                          {rate.friday === rate.saturday
+                            ? `金・土 ${yen(rate.friday)}`
+                            : `金 ${yen(rate.friday)} / 土 ${yen(rate.saturday)}`}
+                        </div>
+                        <div className="font-serif text-xs text-gray-500 mt-2 leading-relaxed">
+                          {rate.extraGuestFee > 0
+                            ? `${rate.includedGuests + 1}人目から 1名ごとに +${yen(rate.extraGuestFee)}/泊 / `
+                            : ''}
+                          時期により異なります。正確な料金は予約カレンダーでご確認ください。
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="font-serif text-sm text-textMain mt-2">
+                          平日 {yen(room.priceSummary.weekday)} / 週末 {yen(room.priceSummary.weekend)}
+                        </div>
+                        <div className="font-serif text-xs text-gray-500 mt-2 leading-relaxed">
+                          週末適用: {room.priceSummary.weekendRule}
+                          {room.priceSummary.extraPerson ? ` / 追加: ${room.priceSummary.extraPerson}` : ''}
+                        </div>
+                      </>
+                    )}
                   </div>
                   <div className="rounded-xl border border-gray-200 bg-white p-5">
                     <div className="font-display text-[11px] tracking-[0.2em] uppercase text-gray-500">

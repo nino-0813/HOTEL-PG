@@ -4,6 +4,7 @@ import { calendarDayInfo } from '@/lib/calendar-day-style';
 import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ROOM_PRICING, clampGuests, type RoomKey as PricingRoomKey } from '@/lib/pricing';
+import { saasRoomForKey } from '@/lib/room-rates';
 import { fetchPublicBookingWindows, advanceMonthsForRoom } from '@/lib/booking-window';
 import { rememberCheckout } from '@/utils/booking-receipt';
 import { trackBeginCheckout } from '@/utils/analytics';
@@ -104,27 +105,7 @@ function normalizeSaasDay(row: unknown): SaasAvailabilityDay | null {
   return { date: r.date, availableRooms, minPrice, bookable };
 }
 
-/** checkout roomKey → SaaS 公開空室APIの絞り込み（未対応キーは null） */
-function saasAvailabilityQueryForRoom(
-  roomKey: string,
-): { propertyCode: string; roomType: string } | null {
-  switch (roomKey) {
-    case 'pg1':
-      return { propertyCode: 'PG1', roomType: 'standard' };
-    case 'pg2_single':
-      return { propertyCode: 'PG2', roomType: 'single' };
-    case 'pg2_family':
-      return { propertyCode: 'PG2', roomType: 'family' };
-    case 'pg3_three':
-      return { propertyCode: 'PG3', roomType: 'washitsu_modern_3' };
-    case 'pg3_four':
-      return { propertyCode: 'PG3', roomType: 'washitsu_modern_4' };
-    case 'pg3_maisonette':
-      return { propertyCode: 'PG3', roomType: 'maisonette_6' };
-    default:
-      return null;
-  }
-}
+const saasAvailabilityQueryForRoom = saasRoomForKey;
 
 export function RoomBookingCalendar({
   roomKey,
