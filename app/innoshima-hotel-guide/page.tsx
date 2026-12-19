@@ -261,7 +261,7 @@ export default function InnoshimaHotelGuidePage() {
                     </div>
                     <div className="text-textMain font-medium text-base">HOTEL PG（因島 土生町）</div>
                     <p className="text-sm leading-relaxed">
-                      フロントを設けないセルフチェックイン方式の、素泊まり型の隠れ家ホテル。
+                      フロントを設けないセルフチェックイン方式の、素泊まり型のホテル。
                       サイクリストの自転車預かりにも対応し、一人旅やカップルで静かに過ごしたい方に向いています。
                       3棟・6タイプの客室があり、人数や滞在スタイルに合わせて選べます。
                     </p>
