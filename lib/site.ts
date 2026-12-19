@@ -23,10 +23,10 @@ export const SITE_URL = `${SITE_ORIGIN}/`;
 
 export const SITE_NAME = 'ホテルPG 因島';
 
-export const DEFAULT_PAGE_TITLE = '因島のホテルPG｜しまなみ海道の宿・観光拠点に最適';
+export const DEFAULT_PAGE_TITLE = 'HOTEL PG 因島｜キッチン付き客室・しまなみ海道の宿';
 
 export const DEFAULT_DESCRIPTION =
-  'ホテルPG因島は、しまなみ海道・因島観光に便利な宿泊施設。海が見える落ち着いた空間で、観光・ビジネスどちらにも最適です。';
+  'しまなみ海道・因島で、島で暮らすように泊まる。キッチン付きの客室、無料駐車場、自転車の預かりに対応。サイクリングや家族旅行の拠点に、自分のペースで過ごせる宿です。';
 
 /** Next の file convention `/opengraph-image`（metadataBase と組み合わせて絶対URL化） */
 export const DEFAULT_OG_IMAGE_PATH = '/opengraph-image';

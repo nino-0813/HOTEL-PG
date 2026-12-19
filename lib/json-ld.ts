@@ -3,7 +3,7 @@
  * https://schema.org/
  */
 
-import { SITE_URL, absoluteUrl } from '@/lib/site';
+import { DEFAULT_DESCRIPTION, SITE_URL, absoluteUrl } from '@/lib/site';
 
 const defaultLogoUrl = absoluteUrl('/opengraph-image');
 
@@ -85,7 +85,7 @@ export function getWebSiteSchema() {
     '@id': `${SITE_URL}#website`,
     name: 'HOTEL PG 因島 公式サイト',
     url: SITE_URL,
-    description: '因島のホテルPG｜しまなみ海道の宿・観光拠点に最適',
+    description: DEFAULT_DESCRIPTION,
     publisher: { '@id': `${SITE_URL}#organization` },
     inLanguage: 'ja',
   };
