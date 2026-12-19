@@ -32,9 +32,9 @@ const Section: React.FC<SectionProps> = ({ id, data, reverse, index }) => {
       <div className="container mx-auto px-4 sm:px-6 md:px-12">
         <div className="flex flex-col lg:block relative">
 
-            {/* Background Number */}
+            {/* Background Number（スマホはタイトルと同じ側、PCは従来どおり） */}
             <motion.div 
-              className={`absolute top-0 ${reverse ? 'right-0 lg:right-[-4rem]' : 'left-0 lg:left-[-4rem]'} z-0 pointer-events-none select-none`}
+              className={`absolute top-0 ${reverse ? 'left-0 lg:left-auto lg:right-[-4rem]' : 'right-0 lg:right-auto lg:left-[-4rem]'} z-0 pointer-events-none select-none`}
               initial={{ opacity: 0, y: 50 }}
               animate={reveal ? { opacity: 1, y: 0 } : false}
               transition={{ duration: 1.5, ease: "easeOut" }}
@@ -44,9 +44,9 @@ const Section: React.FC<SectionProps> = ({ id, data, reverse, index }) => {
                 </span>
             </motion.div>
 
-            {/* Title Area */}
+            {/* Title Area（スマホは左右をPCと逆にし、Conceptから左→右→左…の順にする） */}
             <motion.div 
-              className={`relative z-20 mb-16 lg:mb-0 lg:absolute lg:top-12 ${reverse ? 'lg:right-12 text-right' : 'lg:left-12 text-left'} pointer-events-none`}
+              className={`relative z-20 mb-16 lg:mb-0 lg:absolute lg:top-12 ${reverse ? 'text-left lg:right-12 lg:text-right' : 'text-right lg:left-12 lg:text-left'} pointer-events-none`}
               initial={{ opacity: 0, y: 30 }}
               animate={reveal ? { opacity: 1, y: 0 } : false}
               transition={{ duration: 1, delay: 0.2 }}

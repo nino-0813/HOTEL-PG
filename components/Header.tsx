@@ -91,7 +91,7 @@ const Header: React.FC = () => {
               }
             }}
             className={`font-display text-[13px] sm:text-sm tracking-[0.25em] transition-colors shrink-0 ${
-              showTransparent ? 'text-white/95' : 'text-[#1a1a1a]'
+              showTransparent ? 'text-[#1a1a1a] md:text-white/95' : 'text-[#1a1a1a]'
             }`}
           >
             HOTEL PG
@@ -137,7 +137,7 @@ const Header: React.FC = () => {
             <LanguageSwitcher
               className={`px-3 py-1.5 rounded-full border transition-colors ${
                 showTransparent
-                  ? 'border-white/50 text-white/90 hover:bg-white/10'
+                  ? 'border-black/15 text-[#1a1a1a]/75 md:border-white/50 md:text-white/90 md:hover:bg-white/10'
                   : 'border-black/15 text-[#1a1a1a]/75 hover:border-black/30 hover:text-[#1a1a1a]'
               }`}
             />
@@ -158,7 +158,7 @@ const Header: React.FC = () => {
               type="button"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className={`p-1 -mr-1 transition-colors duration-200 ${
-                showTransparent ? 'text-white/90' : 'text-[#1a1a1a]'
+                showTransparent ? 'text-[#1a1a1a] md:text-white/90' : 'text-[#1a1a1a]'
               }`}
               aria-label="メニュー"
             >

@@ -37,7 +37,7 @@ const HomePage = ({ news }: { news: React.ReactNode }) => {
       <Header />
 
       <main className="relative w-full">
-        <div className="relative z-0 h-[54dvh] min-h-[420px] max-h-[560px] w-full md:h-screen md:min-h-0 md:max-h-none">
+        <div className="relative z-0 w-full md:h-screen">
           <Hero />
         </div>
 
