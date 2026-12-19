@@ -3,7 +3,6 @@
 import React, { useEffect } from 'react';
 import Header from './Header';
 import Hero from './Hero';
-import MobileIntroVideo from './MobileIntroVideo';
 import Section from './Section';
 import News from './News';
 import Blog from './Blog';
@@ -43,7 +42,6 @@ const HomePage = ({ news }: { news: React.ReactNode }) => {
         </div>
 
         <div className="relative z-10 bg-background shadow-[0_-40px_80px_rgba(0,0,0,0.05)] rounded-t-[20px] sm:rounded-t-[40px] sm:-mt-20 md:mt-0 pt-0 sm:pt-20 pb-20 sm:pb-32">
-          <MobileIntroVideo />
           {news}
           <Section id="concept" data={content.concept} reverse index={0} />
           <Section id="rooms" data={content.rooms} index={1} />
