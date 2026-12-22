@@ -43,6 +43,23 @@ const breakfastHolidayBody = {
   ],
 };
 
+const agehaNewYearHolidayBody = {
+  type: 'doc',
+  content: [
+    { type: 'paragraph', content: [{ type: 'text', text: 'いつも「おばんざいアゲハ食堂」をご利用いただき、誠にありがとうございます。' }] },
+    { type: 'paragraph', content: [{ type: 'text', text: '誠に勝手ながら、下記の期間を年末年始休業とさせていただきます。' }] },
+    { type: 'heading', attrs: { level: 2 }, content: [{ type: 'text', text: '休業期間' }] },
+    { type: 'paragraph', content: [{ type: 'text', text: '2026年12月30日（水）～2027年1月3日（日）' }] },
+    { type: 'paragraph', content: [{ type: 'text', text: '※上記期間中は朝食の提供もお休みさせていただきます。' }] },
+    { type: 'heading', attrs: { level: 2 }, content: [{ type: 'text', text: '新年の営業' }] },
+    { type: 'paragraph', content: [{ type: 'text', text: '新年は1月4日（月）より通常通り営業いたします。' }] },
+    { type: 'horizontalRule' },
+    { type: 'paragraph', content: [{ type: 'text', text: '休業期間中はご不便をおかけいたしますが、何卒ご了承くださいますようお願い申し上げます。' }] },
+    { type: 'paragraph', content: [{ type: 'text', text: '新しい年も皆様にお会いできるのを楽しみにしております。どうぞ良いお年をお迎えください。' }] },
+    { type: 'paragraph', content: [{ type: 'text', text: 'おばんざいアゲハ食堂' }] },
+  ],
+};
+
 const oyamaShrineTrafficBody = {
   type: 'doc',
   content: [
@@ -102,6 +119,18 @@ export const BREAKFAST_GALLERY_IMAGES = [
 
 // 初回公開時に表示する正式なお知らせです。管理画面の保存先が空の場合にも表示します。
 export const sampleNews: NewsArticle[] = [
+  {
+    id: '126fa101-516f-451f-9a0f-0dca80007587',
+    slug: 'ageha-new-year-holiday-2026',
+    date: '2026-12-22',
+    category: '施設・サービス',
+    tags: ['年末年始', '朝食', 'アゲハ食堂'],
+    title: 'アゲハ食堂 年末年始休業のお知らせ（12/30〜1/3は朝食もお休み）',
+    image: '/news/breakfast-2026/IMG_4263.webp',
+    body: NEWS_BODY_PREFIX + JSON.stringify(agehaNewYearHolidayBody),
+    published: true,
+    updatedAt: '2026-12-22T03:00:00.000Z',
+  },
   {
     id: '7bfc35af-0838-4b54-a01e-43d3d006fddd',
     slug: 'oyama-shrine-traffic-restrictions-2026',
