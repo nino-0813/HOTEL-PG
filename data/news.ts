@@ -126,7 +126,7 @@ export const sampleNews: NewsArticle[] = [
     category: '施設・サービス',
     tags: ['年末年始', '朝食', 'アゲハ食堂'],
     title: 'アゲハ食堂 年末年始休業のお知らせ（12/30〜1/3は朝食もお休み）',
-    image: '/news/breakfast-2026/IMG_4263.webp',
+    image: '/news/new-year-2026/ageha-new-year-holiday.webp',
     body: NEWS_BODY_PREFIX + JSON.stringify(agehaNewYearHolidayBody),
     published: true,
     updatedAt: '2026-12-22T03:00:00.000Z',
